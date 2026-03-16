@@ -18,3 +18,5 @@ Imports:
     tune,
     workflows,
     yardstick
+Suggests: 
+    palmerpenguins

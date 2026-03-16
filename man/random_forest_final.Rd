@@ -9,19 +9,13 @@ random_forest_final(train_data, folds, formula)
 \arguments{
 \item{train_data}{A data frame or tibble containing the training data.}
 
-\item{folds}{A cross-validation object (e.g., \code{vfold_cv}) used for tuning.}
+\item{folds}{A cross-validation object used for tuning.}
 
 \item{formula}{A formula specifying the outcome and predictors.}
 }
 \value{
-A fitted workflow object that has been finalized with the best
-hyperparameters and trained on the full training set.
+A fitted workflow object.
 }
 \description{
-This function performs hyperparameter tuning for a Random Forest model,
-selects the best parameters based on accuracy, and returns the finalized
-and fitted workflow.
-}
-\examples{
-# results <- random_forest_final(peng_train, cv_folds, species ~ .)
+Random Forest Hyperparameter Tuning and Finalization
 }

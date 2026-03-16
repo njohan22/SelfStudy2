@@ -9,19 +9,13 @@ fit_svm_final(train_data, folds, formula)
 \arguments{
 \item{train_data}{A data frame or tibble containing the training data.}
 
-\item{folds}{A cross-validation object (e.g., \code{vfold_cv}) used for tuning.}
+\item{folds}{A cross-validation object used for tuning.}
 
 \item{formula}{A formula specifying the outcome and predictors.}
 }
 \value{
-A fitted workflow object finalized with the best \code{cost} and
-\code{rbf_sigma} values and trained on the full training set.
+A fitted workflow object.
 }
 \description{
-This function performs hyperparameter tuning for a Support Vector Machine (SVM)
-model with a Radial Basis Function (RBF) kernel. It selects the best
-parameters for \code{cost} and \code{rbf_sigma} and returns a fitted workflow.
-}
-\examples{
-# svm_results <- fit_svm_final(peng_train, cv_folds, species ~ .)
+SVM RBF Hyperparameter Tuning and Finalization
 }
