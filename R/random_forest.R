@@ -14,6 +14,14 @@
 #' @importFrom generics fit
 #' @importFrom magrittr %>%
 #' @export
+#' @examples
+#' library(palmerpenguins)
+#' library(rsample)
+#' data <- na.omit(penguins)
+#' split <- initial_split(data, prop = 0.8)
+#' train_data <- training(split)
+#' folds <- vfold_cv(train_data, v = 2)
+#' random_forest_final(train_data, folds, species ~ .)
 random_forest_final = function(train_data, folds, formula) {
 
   rf_mod <- parsnip::rand_forest(

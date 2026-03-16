@@ -20,3 +20,10 @@ A tibble of performance metrics (accuracy, etc.).
 This function creates a workflow for multinomial logistic regression,
 fits it using cross-validation resamples, and returns the performance metrics.
 }
+\examples{
+library(palmerpenguins)
+library(rsample)
+data <- na.omit(penguins)
+folds <- vfold_cv(data, v = 2)
+fit_multinom_resamples(data, folds, species ~ .)
+}

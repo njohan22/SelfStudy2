@@ -19,3 +19,12 @@ A fitted workflow object.
 \description{
 SVM RBF Hyperparameter Tuning and Finalization
 }
+\examples{
+library(palmerpenguins)
+library(rsample)
+data <- na.omit(penguins)
+split <- initial_split(data, prop = 0.8)
+train_data <- training(split)
+folds <- vfold_cv(train_data, v = 2)
+fit_svm_final(train_data, folds, species ~ .)
+}

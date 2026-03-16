@@ -15,6 +15,12 @@
 #' @importFrom tune fit_resamples collect_metrics
 #' @importFrom yardstick metric_set accuracy
 #' @export
+#' @examples
+#' library(palmerpenguins)
+#' library(rsample)
+#' data <- na.omit(penguins)
+#' folds <- vfold_cv(data, v = 2)
+#' fit_multinom_resamples(data, folds, species ~ .)
 fit_multinom_resamples = function(train_data, folds, formula) {
 
   # 1. Define the model
