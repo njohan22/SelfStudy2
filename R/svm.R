@@ -12,12 +12,13 @@
 #'   \code{rbf_sigma} values and trained on the full training set.
 #'
 #' @importFrom parsnip svm_rbf set_engine set_mode
-#' @importFrom workflows workflow add_model add_recipe finalize_workflow
-#' @importFrom tune tune grid_regular tune_grid select_best
-#' @importFrom dials cost rbf_sigma
+#' @importFrom workflows workflow add_model add_recipe
+#' @importFrom tune tune tune_grid select_best finalize_workflow collect_metrics
+#' @importFrom dials grid_regular cost rbf_sigma
 #' @importFrom yardstick metric_set accuracy
 #' @importFrom recipes recipe
 #' @importFrom generics fit
+#' @importFrom magrittr %>%
 #'
 #' @export
 #'
@@ -57,7 +58,8 @@ fit_svm_final = function(train_data, folds, formula) {
 
   # 4. Select best hyperparameters and finalize workflow
   best_svm <- tune::select_best(svm_res, metric = "accuracy")
-  final_svm_wf <- workflows::finalize_workflow(svm_wf, best_svm)
+  # RETTET: finalize_workflow kaldes fra tune
+  final_svm_wf <- tune::finalize_workflow(svm_wf, best_svm)
 
   # 5. Fit the final workflow to the entire training set
   final_fit <- generics::fit(final_svm_wf, data = train_data)
