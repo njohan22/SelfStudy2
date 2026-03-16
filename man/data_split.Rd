@@ -2,33 +2,37 @@
 % Please edit documentation in R/data_splitting.R
 \name{data_split}
 \alias{data_split}
-\title{Split Dataset into Training and Test Sets}
+\title{Split Dataset and Create Cross-Validation Folds}
 \usage{
 data_split(data, data_strata)
 }
 \arguments{
-\item{data}{A data frame or tibble to be split.}
+\item{data}{A data frame or tibble to be split (e.g., \code{penguins}).}
 
-\item{data_strata}{The name of the variable (e.g., response variable)
-to be used for stratified sampling.}
+\item{data_strata}{The character name of the variable to be used for
+stratified sampling (e.g., "species").}
 }
 \value{
-A named list containing two elements:
-\item{train}{The training dataset.}
-\item{test}{The testing dataset.}
+An S3 object containing three elements:
+\item{train}{The training dataset (tibble).}
+\item{test}{The testing dataset (tibble).}
+\item{folds}{A 10-fold cross-validation object (\code{vfold_cv}) derived from the training set.}
 }
 \description{
-This function performs an initial split of a dataset based on a specified
-response variable (strata).
+This function performs an initial stratified split of a dataset into training
+and testing sets. Additionally, it creates 10-fold cross-validation sets
+(folds) from the training data.
 }
 \examples{
 # Loading the dataset
 library(palmerpenguins)
+library(rsample)
 
-# Splitting the data based on species
+# Splitting the data and creating folds based on species
 results <- data_split(penguins, "species")
 
 # Accessing the resulting sets
 train_penguins <- results$train
 test_penguins <- results$test
+cv_folds <- results$folds
 }

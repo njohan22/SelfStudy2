@@ -8,7 +8,7 @@
 #' @param data_strata The character name of the variable to be used for
 #'   stratified sampling (e.g., "species").
 #'
-#' @return A named list containing three elements:
+#' @return An S3 object containing three elements:
 #' \item{train}{The training dataset (tibble).}
 #' \item{test}{The testing dataset (tibble).}
 #' \item{folds}{A 10-fold cross-validation object (\code{vfold_cv}) derived from the training set.}
